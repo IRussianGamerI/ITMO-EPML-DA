@@ -59,9 +59,10 @@ Thumbs.db
 .gitignore
 .gitattributes
 
-# Documentation
-*.md
+# Documentation (но оставляем README.md для сборки пакета)
 docs/
+REPORT.md
+*.qmd
 
 # CI/CD
 .github/
@@ -75,3 +76,16 @@ _freeze/
 tmp/
 .devcontainer/
 notebooks/.quarto/
+
+# Assets and images (не нужны для runtime)
+assets/
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Pre-commit
+.pre-commit-config.yaml
+
+# Copier
+.copier-answers.yml

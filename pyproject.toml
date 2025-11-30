@@ -82,5 +82,11 @@ ignore_missing_imports = true
 exclude_dirs = ["tests", ".venv", "venv"]
 skips = ["B101", "B601"]
 
+[tool.deptry]
+# Ignore data science dependencies that may not be used in the main codebase yet
+# These are intended for notebooks and future data analysis scripts
+ignore = ["DEP002"]
+extend_exclude = ["notebooks"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["epml_da"]
