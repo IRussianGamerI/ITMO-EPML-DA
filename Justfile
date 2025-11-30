@@ -43,3 +43,25 @@ install:
 # Clean generated files and caches
 clean:
     rm -rf .pytest_cache .ruff_cache tmp notebooks/.quarto
+
+
+# =============================================================================
+# 🐳 DOCKER
+# =============================================================================
+# These commands help you work with Docker containers
+
+# Build Docker image
+docker-build:
+    echo "🐳 Building Docker image"
+    docker build -t epml_da:latest .
+
+# Run Docker container
+docker-run:
+    echo "🐳 Running Docker container"
+    docker run --rm -it epml_da:latest
+
+# Build and run Docker container
+docker-test:
+    echo "🐳 Building and testing Docker image"
+    docker build -t epml_da:test .
+    docker run --rm epml_da:test pytest

@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "EPML_DA"
 version = "0.0.1"
@@ -35,6 +39,9 @@ dev = [
     "ruff>=0.11.5",
     "ty>=0.0.1a21",
     "deptry>=0.20.0",
+    "mypy>=1.0.0",
+    "bandit[toml]>=1.7.0",
+    "pre-commit>=3.0.0",
 ]
 
 [tool.pytest.ini_options]
@@ -56,3 +63,24 @@ ignore = ["E501"]
 [tool.ty.environment]
 python = "./.venv"
 python-version = "3.13"
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_equality = true
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", "venv"]
+skips = ["B101", "B601"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["epml_da"]
