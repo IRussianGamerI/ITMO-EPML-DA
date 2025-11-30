@@ -1,0 +1,14 @@
+# Changes here will be overwritten by Copier
+_commit: v1.6.0
+_src_path: https://github.com/switchbox-data/data-science-project.git
+author: Lev Barabanshchikov
+author_github_handle: IRussianGamerI
+aws: false
+email: levbara1@gmail.com
+open_source_license: MIT license
+project_description: This is a repository for ITMO AI Talent Hub's course about Engineering
+    Practices in Machine Learning and Data Analysis
+project_features:
+- python_data_science
+use_github: true
+
