@@ -72,3 +72,8 @@ tmp/
 
 _site
 _freeze
+
+# DVC
+.dvc_storage/
+/data/
+/models/
