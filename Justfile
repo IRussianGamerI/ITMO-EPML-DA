@@ -46,6 +46,52 @@ clean:
 
 
 # =============================================================================
+# 📊 DVC DATA & MODEL VERSIONING
+# =============================================================================
+# These commands help you work with DVC for data and model versioning
+
+# Download and prepare data
+dvc-data:
+    echo "📥 Downloading dataset"
+    uv run python scripts/download_data.py
+
+# Run full DVC pipeline (download, preprocess, train)
+dvc-repro:
+    echo "🔄 Reproducing DVC pipeline"
+    uv run dvc repro
+
+# Show current metrics
+dvc-metrics:
+    echo "📊 Current metrics"
+    uv run dvc metrics show
+
+# Compare metrics with previous version
+dvc-metrics-diff:
+    echo "📊 Metrics diff"
+    uv run dvc metrics diff
+
+# Show current params
+dvc-params:
+    echo "⚙️  Current params"
+    uv run dvc params show
+
+# Compare params with previous version
+dvc-params-diff:
+    echo "⚙️  Params diff"
+    uv run dvc params diff
+
+# Push data and models to remote storage
+dvc-push:
+    echo "⬆️  Pushing to DVC remote"
+    uv run dvc push
+
+# Pull data and models from remote storage
+dvc-pull:
+    echo "⬇️  Pulling from DVC remote"
+    uv run dvc pull
+
+
+# =============================================================================
 # 🐳 DOCKER
 # =============================================================================
 # These commands help you work with Docker containers
@@ -65,3 +111,9 @@ docker-test:
     echo "🐳 Building and testing Docker image"
     docker build -t epml_da:test .
     docker run --rm epml_da:test pytest
+
+# Run DVC pipeline in Docker
+docker-dvc-repro:
+    echo "🐳 Running DVC pipeline in Docker"
+    docker build -t epml_da:latest .
+    docker run --rm -v $(pwd)/../.dvc_storage:/dvc_storage epml_da:latest uv run dvc repro

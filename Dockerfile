@@ -10,6 +10,11 @@ ENV PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy
 
+# Устанавливаем системные зависимости для научных библиотек
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
 # Устанавливаем uv для управления зависимостями
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
@@ -22,14 +27,17 @@ COPY epml_da ./epml_da
 
 # Устанавливаем зависимости проекта
 # --frozen: использовать точные версии из lock-файла
-# --no-dev: не устанавливать dev-зависимости (раскомментируйте если нужно)
-RUN uv sync --frozen --no-cache
+# --no-dev: не устанавливать dev-зависимости
+RUN uv sync --frozen --no-cache --no-dev
 
-# Копируем остальные файлы проекта (tests, notebooks и т.д.)
-COPY . .
+# Копируем DVC конфигурацию и скрипты
+COPY .dvc ./.dvc
+COPY .dvcignore ./
+COPY dvc.yaml dvc.lock params.yaml ./
+COPY scripts ./scripts
 
 # Устанавливаем переменную окружения для использования виртуального окружения
 ENV PATH="/app/.venv/bin:$PATH"
 
-# Команда по умолчанию
-CMD ["python", "-m", "epml_da"]
+# Команда по умолчанию - запуск DVC pipeline
+CMD ["uv", "run", "dvc", "repro"]

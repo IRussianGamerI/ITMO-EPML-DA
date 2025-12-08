@@ -1,0 +1,90 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: uv run python scripts/download_data.py --output data/raw/heart.csv
+    deps:
+    - path: scripts/download_data.py
+      hash: md5
+      md5: a86ba0abb41b5a119cfabdb5129c4e8f
+      size: 3133
+    outs:
+    - path: data/raw/heart.csv
+      hash: md5
+      md5: 8bfaaa3b504eab2313e85b5dd8160f8a
+      size: 18535
+  preprocess:
+    cmd: uv run python scripts/preprocess_data.py --input data/raw/heart.csv
+      --output data/processed --test-size 0.2 --random-state 42
+    deps:
+    - path: data/raw/heart.csv
+      hash: md5
+      md5: 8bfaaa3b504eab2313e85b5dd8160f8a
+      size: 18535
+    - path: scripts/preprocess_data.py
+      hash: md5
+      md5: ed08a4a569b2eec5874963a71c105f09
+      size: 4930
+    params:
+      params.yaml:
+        preprocess.random_state: 42
+        preprocess.test_size: 0.2
+    outs:
+    - path: data/processed/preprocessing_stats.json
+      hash: md5
+      md5: 23b7fd9c86de8d47df1a358fa5d38c17
+      size: 542
+    - path: data/processed/test.csv
+      hash: md5
+      md5: e82c8399d9cd2683a8b3232e91243057
+      size: 15698
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 6504e46a5f9e19e6665e23b7d01d169a
+      size: 61987
+  train:
+    cmd: uv run python scripts/train_model.py --train data/processed/train.csv
+      --test data/processed/test.csv --model models/model.pkl --metrics
+      metrics.json --params params.yaml
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: e82c8399d9cd2683a8b3232e91243057
+      size: 15698
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 6504e46a5f9e19e6665e23b7d01d169a
+      size: 61987
+    - path: params.yaml
+      hash: md5
+      md5: db50e62825646808ed084ab5697c0ecf
+      size: 596
+    - path: scripts/train_model.py
+      hash: md5
+      md5: 3bd3e9b7a411a50197a4dd49ac37b1d8
+      size: 5380
+    params:
+      params.yaml:
+        train:
+          model_type: logistic_regression
+          random_state: 42
+          model_params:
+            random_forest:
+              n_estimators: 100
+              max_depth: 10
+              min_samples_split: 5
+              min_samples_leaf: 2
+              max_features: sqrt
+            logistic_regression:
+              max_iter: 1000
+              C: 1.0
+              penalty: l2
+              solver: lbfgs
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 076efa7f2cef3ceac6e7d65fb80ff6f8
+      size: 446
+    - path: models/model.pkl
+      hash: md5
+      md5: ffa17afa4973dea55c5c67a4b102f7a5
+      size: 1327
