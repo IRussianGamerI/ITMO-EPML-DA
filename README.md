@@ -64,6 +64,83 @@ This project uses a branch-based workflow:
 
 4. Periodically merge `develop` to `main` for releases
 
+## DVC Data & Model Versioning
+
+This project uses DVC for versioning data and ML models.
+
+### Quick Start with DVC
+
+1. **Pull data and models from remote storage:**
+   ```bash
+   just dvc-pull
+   ```
+
+2. **Reproduce the entire ML pipeline:**
+   ```bash
+   just dvc-repro
+   ```
+
+3. **View current metrics:**
+   ```bash
+   just dvc-metrics
+   ```
+
+4. **Compare with previous version:**
+   ```bash
+   just dvc-metrics-diff
+   just dvc-params-diff
+   ```
+
+### Manual DVC Commands
+
+```bash
+# Download dataset
+just dvc-data
+
+# Run full pipeline (download → preprocess → train)
+just dvc-repro
+
+# View metrics
+just dvc-metrics
+just dvc-metrics-diff
+
+# View parameters
+just dvc-params
+just dvc-params-diff
+
+# Push/pull from remote storage
+just dvc-push
+just dvc-pull
+```
+
+### Reproducibility with Docker
+
+Run the entire pipeline in Docker:
+
+```bash
+# Build image and run DVC pipeline
+just docker-dvc-repro
+```
+
+This ensures complete reproducibility across different environments.
+
+### Project Structure
+
+```
+.
+├── data/
+│   ├── raw/          # Raw data (tracked by DVC)
+│   └── processed/    # Processed data (tracked by DVC)
+├── models/           # Trained models (tracked by DVC)
+├── scripts/          # Python scripts for pipeline stages
+│   ├── download_data.py
+│   ├── preprocess_data.py
+│   └── train_model.py
+├── dvc.yaml          # DVC pipeline definition
+├── params.yaml       # Model hyperparameters
+└── metrics.json      # Model metrics
+```
+
 ## Code Quality
 
 This project uses:
