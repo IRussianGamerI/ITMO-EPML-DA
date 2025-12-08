@@ -7,7 +7,7 @@ preprocess:
 
 # Обучение модели
 train:
-  model_type: random_forest  # random_forest или logistic_regression
+  model_type: logistic_regression  # random_forest или logistic_regression
   random_state: 42
 
   # Параметры для разных моделей

@@ -5,8 +5,8 @@ stages:
     deps:
     - path: scripts/download_data.py
       hash: md5
-      md5: 499b70e8a0055ed48a89e4c73aed35a3
-      size: 3183
+      md5: a86ba0abb41b5a119cfabdb5129c4e8f
+      size: 3133
     outs:
     - path: data/raw/heart.csv
       hash: md5
@@ -22,8 +22,8 @@ stages:
       size: 18535
     - path: scripts/preprocess_data.py
       hash: md5
-      md5: 2b5d901c8c4cc1337bed9064b8c5b5c7
-      size: 5004
+      md5: ed08a4a569b2eec5874963a71c105f09
+      size: 4930
     params:
       params.yaml:
         preprocess.random_state: 42
@@ -56,16 +56,16 @@ stages:
       size: 61987
     - path: params.yaml
       hash: md5
-      md5: 49a5a112ea39a3081118e7562cde5857
-      size: 597
+      md5: db50e62825646808ed084ab5697c0ecf
+      size: 596
     - path: scripts/train_model.py
       hash: md5
-      md5: 388bb03661e6776960b53f137517c5c8
-      size: 5436
+      md5: 3bd3e9b7a411a50197a4dd49ac37b1d8
+      size: 5380
     params:
       params.yaml:
         train:
-          model_type: random_forest
+          model_type: logistic_regression
           random_state: 42
           model_params:
             random_forest:
@@ -82,9 +82,9 @@ stages:
     outs:
     - path: metrics.json
       hash: md5
-      md5: 92242fcb8b9401962ffe994457737ccb
-      size: 500
+      md5: 076efa7f2cef3ceac6e7d65fb80ff6f8
+      size: 446
     - path: models/model.pkl
       hash: md5
-      md5: 527c6687ccb06b56dc053006867524ac
-      size: 527705
+      md5: ffa17afa4973dea55c5c67a4b102f7a5
+      size: 1327
