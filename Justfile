@@ -92,6 +92,33 @@ dvc-pull:
 
 
 # =============================================================================
+# 🔬 MLFLOW EXPERIMENT TRACKING
+# =============================================================================
+# These commands help you work with MLflow for experiment tracking
+
+# Initialize MLflow (create experiments and setup)
+mlflow-setup:
+    echo "Setting up MLflow"
+    uv run python scripts/mlflow_setup.py
+
+# Run MLflow UI to view experiments
+mlflow-ui:
+    echo "Starting MLflow UI (http://127.0.0.1:5000)"
+    uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000
+
+# Run all experiments (15+ different algorithms)
+mlflow-experiments:
+    echo "Running all ML experiments"
+    uv run python scripts/run_experiments.py
+
+# Compare experiments in terminal
+mlflow-compare:
+    echo "Comparing experiments"
+    uv run mlflow experiments search
+    uv run mlflow runs search --experiment-names "Heart Disease Classification"
+
+
+# =============================================================================
 # 🐳 DOCKER
 # =============================================================================
 # These commands help you work with Docker containers
@@ -117,3 +144,14 @@ docker-dvc-repro:
     echo "🐳 Running DVC pipeline in Docker"
     docker build -t epml_da:latest .
     docker run --rm -v $(pwd)/../.dvc_storage:/dvc_storage epml_da:latest uv run dvc repro
+
+# Run MLflow experiments in Docker
+docker-mlflow-experiments:
+    echo "🐳 Running MLflow experiments in Docker"
+    docker build -t epml_da:latest .
+    docker run --rm -v $(pwd)/mlruns:/app/mlruns epml_da:latest uv run python scripts/run_experiments.py
+
+# Run MLflow UI in Docker
+docker-mlflow-ui:
+    echo "🐳 Starting MLflow UI in Docker (http://127.0.0.1:5000)"
+    docker run --rm -p 5000:5000 -v $(pwd)/mlruns:/app/mlruns epml_da:latest uv run mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri /app/mlruns

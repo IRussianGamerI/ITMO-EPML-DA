@@ -56,12 +56,12 @@ stages:
       size: 61987
     - path: params.yaml
       hash: md5
-      md5: db50e62825646808ed084ab5697c0ecf
-      size: 596
+      md5: 08be13aa8cd9626d78f368c34440d086
+      size: 2733
     - path: scripts/train_model.py
       hash: md5
-      md5: 3bd3e9b7a411a50197a4dd49ac37b1d8
-      size: 5380
+      md5: 5e77f7b03894429be0cb64a84ecb571a
+      size: 10051
     params:
       params.yaml:
         train:
@@ -74,11 +74,93 @@ stages:
               min_samples_split: 5
               min_samples_leaf: 2
               max_features: sqrt
+            random_forest_deep:
+              n_estimators: 200
+              max_depth: 20
+              min_samples_split: 2
+              min_samples_leaf: 1
+              max_features: sqrt
+            random_forest_shallow:
+              n_estimators: 50
+              max_depth: 5
+              min_samples_split: 10
+              min_samples_leaf: 4
+              max_features: sqrt
             logistic_regression:
               max_iter: 1000
               C: 1.0
               penalty: l2
               solver: lbfgs
+            logistic_regression_l1:
+              max_iter: 1000
+              C: 0.5
+              penalty: l1
+              solver: liblinear
+            logistic_regression_strong:
+              max_iter: 1000
+              C: 10.0
+              penalty: l2
+              solver: lbfgs
+            svm_rbf:
+              C: 1.0
+              kernel: rbf
+              gamma: scale
+            svm_linear:
+              C: 1.0
+              kernel: linear
+            svm_poly:
+              C: 1.0
+              kernel: poly
+              degree: 3
+              gamma: scale
+            xgboost:
+              n_estimators: 100
+              max_depth: 6
+              learning_rate: 0.1
+              subsample: 0.8
+              colsample_bytree: 0.8
+            xgboost_conservative:
+              n_estimators: 50
+              max_depth: 3
+              learning_rate: 0.05
+              subsample: 0.7
+              colsample_bytree: 0.7
+            xgboost_aggressive:
+              n_estimators: 200
+              max_depth: 10
+              learning_rate: 0.2
+              subsample: 0.9
+              colsample_bytree: 0.9
+            knn:
+              n_neighbors: 5
+              weights: uniform
+              metric: minkowski
+            knn_weighted:
+              n_neighbors: 7
+              weights: distance
+              metric: manhattan
+            knn_large:
+              n_neighbors: 11
+              weights: distance
+              metric: euclidean
+            decision_tree:
+              max_depth: 10
+              min_samples_split: 5
+              min_samples_leaf: 2
+              criterion: gini
+            decision_tree_entropy:
+              max_depth: 15
+              min_samples_split: 2
+              min_samples_leaf: 1
+              criterion: entropy
+            naive_bayes:
+              var_smoothing: 1e-09
+            adaboost:
+              n_estimators: 50
+              learning_rate: 1.0
+            adaboost_conservative:
+              n_estimators: 100
+              learning_rate: 0.5
     outs:
     - path: metrics.json
       hash: md5
@@ -86,5 +168,5 @@ stages:
       size: 446
     - path: models/model.pkl
       hash: md5
-      md5: ffa17afa4973dea55c5c67a4b102f7a5
-      size: 1327
+      md5: 59e78cac50744394c6b094859e9959ec
+      size: 1379
