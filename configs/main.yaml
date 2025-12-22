@@ -1,0 +1,12 @@
+# configs/main.yaml
+defaults:
+  - preprocess: default
+  - model: lr
+  - _self_
+
+project_name: "Heart Disease Classification"
+random_state: 42
+data_raw: "data/raw/heart.csv"
+data_processed_dir: "data/processed"
+model_path: "models/model.pkl"
+metrics_path: "metrics.json"

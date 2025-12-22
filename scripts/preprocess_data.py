@@ -1,41 +1,51 @@
-"""Скрипт предобработки данных Heart Disease."""
+"""Скрипт предобработки данных Heart Disease с использованием Hydra и Pydantic."""
 
-import argparse
 import json
+import sys
 from pathlib import Path
 
+import hydra
 import pandas as pd
+from omegaconf import DictConfig, OmegaConf
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
+# Добавляем scripts/ в путь для импорта schemas
+sys.path.insert(0, str(Path(__file__).parent))
+from schemas import MainConfig
 
-def preprocess_data(input_path: Path, output_dir: Path, test_size: float = 0.2, random_state: int = 42) -> None:
+
+def preprocess_data(cfg: MainConfig) -> None:
     """Предобработка данных Heart Disease.
 
     Args:
-        input_path: Путь к сырым данным
-        output_dir: Директория для сохранения обработанных данных
-        test_size: Размер тестовой выборки
-        random_state: Seed для воспроизводимости
+        cfg: Валидированная конфигурация Pydantic
     """
+    input_path = Path(cfg.data_raw)
+    output_dir = Path(cfg.data_processed_dir)
+    test_size = cfg.preprocess.test_size
+    random_state = cfg.preprocess.random_state
+
     print(f"Загрузка данных из {input_path}...")
+    if not input_path.exists():
+        print(f"Ошибка: Файл {input_path} не найден.")
+        return
+
     df = pd.read_csv(input_path)
 
     print(f"Исходный размер: {df.shape}")
-    print(f"Пропущенные значения:\n{df.isna().sum()}")
 
     # Обработка пропущенных значений - заполняем медианой для числовых колонок
     numeric_cols = df.select_dtypes(include=["float64", "int64"]).columns
     for col in numeric_cols:
         if df[col].isna().any() and col != "target":
             median_val = df[col].median()
-            df[col].fillna(median_val, inplace=True)
+            df[col] = df[col].fillna(median_val)
             print(f"  Заполнили пропуски в {col} медианой: {median_val:.2f}")
 
     # Удаление строк с пропусками в целевой переменной (если есть)
-    if df["target"].isna().any():
+    if "target" in df.columns and df["target"].isna().any():
         df = df.dropna(subset=["target"])
-        print(f"  Удалено строк с пропусками в target: {df['target'].isna().sum()}")
 
     # Разделение на признаки и целевую переменную
     X = df.drop("target", axis=1)
@@ -81,7 +91,6 @@ def preprocess_data(input_path: Path, output_dir: Path, test_size: float = 0.2, 
         "test_shape": test_df.shape,
         "test_size": test_size,
         "random_state": random_state,
-        "missing_values_filled": df.isna().sum().to_dict(),
         "target_distribution_train": y_train.value_counts().to_dict(),
         "target_distribution_test": y_test.value_counts().to_dict(),
     }
@@ -93,36 +102,17 @@ def preprocess_data(input_path: Path, output_dir: Path, test_size: float = 0.2, 
     print(f"  Статистика: {stats_path}")
 
 
-def main() -> None:
-    """Основная функция."""
-    parser = argparse.ArgumentParser(description="Предобработка датасета Heart Disease")
-    parser.add_argument(
-        "--input",
-        type=Path,
-        default=Path("data/raw/heart.csv"),
-        help="Путь к сырым данным",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("data/processed"),
-        help="Директория для обработанных данных",
-    )
-    parser.add_argument(
-        "--test-size",
-        type=float,
-        default=0.2,
-        help="Размер тестовой выборки (0-1)",
-    )
-    parser.add_argument(
-        "--random-state",
-        type=int,
-        default=42,
-        help="Random seed для воспроизводимости",
-    )
-
-    args = parser.parse_args()
-    preprocess_data(args.input, args.output, args.test_size, args.random_state)
+@hydra.main(version_base=None, config_path="../configs", config_name="main")
+def main(cfg: DictConfig) -> None:
+    """Основная функция с Hydra."""
+    # Валидация через Pydantic
+    try:
+        raw_cfg = OmegaConf.to_container(cfg, resolve=True)
+        validated_cfg = MainConfig(**raw_cfg)
+        preprocess_data(validated_cfg)
+    except Exception as e:
+        print(f"Ошибка валидации конфигурации: {e}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
