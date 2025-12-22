@@ -7,11 +7,12 @@ preprocess:
 
 # Обучение модели
 train:
-  model_type: logistic_regression  # random_forest или logistic_regression
+  model_type: logistic_regression  # тип модели по умолчанию
   random_state: 42
 
   # Параметры для разных моделей
   model_params:
+    # Random Forest варианты
     random_forest:
       n_estimators: 100
       max_depth: 10
@@ -19,8 +20,115 @@ train:
       min_samples_leaf: 2
       max_features: sqrt
 
+    random_forest_deep:
+      n_estimators: 200
+      max_depth: 20
+      min_samples_split: 2
+      min_samples_leaf: 1
+      max_features: sqrt
+
+    random_forest_shallow:
+      n_estimators: 50
+      max_depth: 5
+      min_samples_split: 10
+      min_samples_leaf: 4
+      max_features: sqrt
+
+    # Logistic Regression варианты
     logistic_regression:
       max_iter: 1000
       C: 1.0
       penalty: l2
       solver: lbfgs
+
+    logistic_regression_l1:
+      max_iter: 1000
+      C: 0.5
+      penalty: l1
+      solver: liblinear
+
+    logistic_regression_strong:
+      max_iter: 1000
+      C: 10.0
+      penalty: l2
+      solver: lbfgs
+
+    # Support Vector Machine варианты
+    svm_rbf:
+      C: 1.0
+      kernel: rbf
+      gamma: scale
+
+    svm_linear:
+      C: 1.0
+      kernel: linear
+
+    svm_poly:
+      C: 1.0
+      kernel: poly
+      degree: 3
+      gamma: scale
+
+    # XGBoost варианты
+    xgboost:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      subsample: 0.8
+      colsample_bytree: 0.8
+
+    xgboost_conservative:
+      n_estimators: 50
+      max_depth: 3
+      learning_rate: 0.05
+      subsample: 0.7
+      colsample_bytree: 0.7
+
+    xgboost_aggressive:
+      n_estimators: 200
+      max_depth: 10
+      learning_rate: 0.2
+      subsample: 0.9
+      colsample_bytree: 0.9
+
+    # K-Nearest Neighbors варианты
+    knn:
+      n_neighbors: 5
+      weights: uniform
+      metric: minkowski
+
+    knn_weighted:
+      n_neighbors: 7
+      weights: distance
+      metric: manhattan
+
+    knn_large:
+      n_neighbors: 11
+      weights: distance
+      metric: euclidean
+
+    # Decision Tree варианты
+    decision_tree:
+      max_depth: 10
+      min_samples_split: 5
+      min_samples_leaf: 2
+      criterion: gini
+
+    decision_tree_entropy:
+      max_depth: 15
+      min_samples_split: 2
+      min_samples_leaf: 1
+      criterion: entropy
+
+    # Naive Bayes
+    naive_bayes:
+      var_smoothing: 1e-9
+
+    # AdaBoost варианты
+    adaboost:
+      n_estimators: 50
+      learning_rate: 1.0
+
+    adaboost_conservative:
+      n_estimators: 100
+      learning_rate: 0.5

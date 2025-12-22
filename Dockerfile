@@ -36,8 +36,17 @@ COPY .dvcignore ./
 COPY dvc.yaml dvc.lock params.yaml ./
 COPY scripts ./scripts
 
+# Копируем MLflow конфигурацию
+COPY mlflow_config.yaml ./
+
+# Создаем директорию для MLflow данных
+RUN mkdir -p /app/mlruns
+
 # Устанавливаем переменную окружения для использования виртуального окружения
 ENV PATH="/app/.venv/bin:$PATH"
+
+# Expose порт для MLflow UI
+EXPOSE 5000
 
 # Команда по умолчанию - запуск DVC pipeline
 CMD ["uv", "run", "dvc", "repro"]

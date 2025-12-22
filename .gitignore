@@ -77,3 +77,14 @@ _freeze
 .dvc_storage/
 /data/
 /models/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Airflow (local data, keep dags)
+airflow/*.db
+airflow/*.cfg
+airflow/logs/
+airflow/*.generated
+airflow/airflow-worker.pid
