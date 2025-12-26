@@ -355,7 +355,7 @@ docker-mlflow-ui:
 ### Шаг 1: Подготовка окружения
 
 ```bash
-git clone https://github.com/IRussianGamerI/EPML_DA.git
+git clone https://github.com/IRussianGamerI/ITMO-EPML-DA.git
 cd EPML_DA
 uv sync
 ```

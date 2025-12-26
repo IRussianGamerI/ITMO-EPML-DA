@@ -1,6 +1,27 @@
 # EPML_DA
 
-This is a repository for ITMO AI Talent Hub's course about Engineering Practices in Machine Learning and Data Analysis
+[![Documentation](https://img.shields.io/badge/docs-MkDocs-blue)](https://irussiangameri.github.io/EPML_DA/)
+[![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+Engineering Practices in Machine Learning and Data Analysis - ITMO AI Talent Hub
+
+## Documentation
+
+Full documentation is available at: **[https://irussiangameri.github.io/EPML_DA/](https://irussiangameri.github.io/EPML_DA/)**
+
+### Local Documentation
+
+```bash
+# Install documentation dependencies
+uv sync --group docs
+
+# Serve locally (http://localhost:8000)
+just docs-serve
+
+# Build static site
+just docs-build
+```
 
 ## Installation
 
@@ -141,6 +162,38 @@ This ensures complete reproducibility across different environments.
 └── metrics.json      # Model metrics
 ```
 
+## Experiment Tracking
+
+### MLflow
+
+```bash
+# Setup MLflow
+just mlflow-setup
+
+# Run experiments
+just mlflow-experiments
+
+# View UI (http://localhost:5000)
+just mlflow-ui
+```
+
+### ClearML
+
+```bash
+# Start ClearML Server (http://localhost:8080)
+just clearml-up
+
+# Train with ClearML tracking
+just clearml-train-rf
+just clearml-train-lr
+
+# Run pipeline
+just clearml-pipeline
+
+# Stop server
+just clearml-down
+```
+
 ## Code Quality
 
 This project uses:
@@ -150,3 +203,10 @@ This project uses:
 - **Pre-commit hooks** - Automated checks before commits
 
 All checks run automatically via pre-commit hooks and can be run manually with `just check`.
+
+## Reports
+
+- [HW2: DVC Data Versioning](HW2_REPORT.md)
+- [HW3: MLflow Experiment Tracking](HW3_REPORT.md)
+- [HW4: Airflow Orchestration](HW4_REPORT.md)
+- [HW5: ClearML MLOps Platform](HW5_REPORT.md)

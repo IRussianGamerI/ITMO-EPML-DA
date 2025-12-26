@@ -2,7 +2,7 @@
 
 **Студент:** Lev Barabanshchikov
 **Дата:** 8 декабря 2025
-**Репозиторий:** https://github.com/IRussianGamerI/EPML_DA
+**Репозиторий:** https://github.com/IRussianGamerI/ITMO-EPML-DA
 
 ---
 

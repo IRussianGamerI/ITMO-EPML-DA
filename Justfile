@@ -196,3 +196,24 @@ docker-mlflow-experiments:
 docker-mlflow-ui:
     echo "🐳 Starting MLflow UI in Docker (http://127.0.0.1:5000)"
     docker run --rm -p 5000:5000 -v $(pwd)/mlruns:/app/mlruns epml_da:latest uv run mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri /app/mlruns
+
+
+# =============================================================================
+# DOCUMENTATION
+# =============================================================================
+# These commands help you work with project documentation
+
+# Serve documentation locally (http://localhost:8000)
+docs-serve:
+    echo "Starting documentation server (http://localhost:8000)"
+    uv run --group docs mkdocs serve
+
+# Build documentation
+docs-build:
+    echo "Building documentation"
+    uv run --group docs mkdocs build
+
+# Deploy documentation to GitHub Pages (manual)
+docs-deploy:
+    echo "Deploying documentation to GitHub Pages"
+    uv run --group docs mkdocs gh-deploy --force

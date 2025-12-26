@@ -43,7 +43,7 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/IRussianGamerI/EPML_DA"
+Repository = "https://github.com/IRussianGamerI/ITMO-EPML-DA"
 
 [dependency-groups]
 dev = [
@@ -55,6 +55,15 @@ dev = [
     "bandit[toml]>=1.7.0",
     "pre-commit>=3.0.0",
     "types-pyyaml>=6.0.12.20250915",
+]
+
+docs = [
+    "mkdocs>=1.6.0",
+    "mkdocs-material>=9.5.0",
+    "mkdocstrings[python]>=0.27.0",
+    "mkdocs-gen-files>=0.5.0",
+    "mkdocs-literate-nav>=0.6.0",
+    "mkdocs-section-index>=0.3.0",
 ]
 
 [tool.pytest.ini_options]

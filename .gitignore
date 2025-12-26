@@ -92,3 +92,16 @@ airflow/airflow-worker.pid
 # ClearML
 clearml.conf
 clearml_cache/
+
+# MkDocs
+site/
+
+# MLflow database
+mlflow.db
+
+# Airflow WAL files
+airflow/*.db-shm
+airflow/*.db-wal
+
+# Model outputs (local)
+outputs/
