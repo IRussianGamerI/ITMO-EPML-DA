@@ -88,3 +88,7 @@ airflow/*.cfg
 airflow/logs/
 airflow/*.generated
 airflow/airflow-worker.pid
+
+# ClearML
+clearml.conf
+clearml_cache/

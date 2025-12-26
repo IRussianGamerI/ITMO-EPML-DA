@@ -1,0 +1,134 @@
+# ClearML Server Podman Compose
+# Запуск: podman compose -f clearml/docker-compose.yml up -d
+# Web UI: http://localhost:8080
+# API: http://localhost:8008
+# Files: http://localhost:8081
+
+version: "3.6"
+
+services:
+  mongo:
+    container_name: clearml-mongo
+    image: docker.io/library/mongo:7.0
+    restart: unless-stopped
+    command: --setParameter internalQueryMaxBlockingSortMemoryUsageBytes=196100200
+    volumes:
+      - clearml_mongo_data:/data/db
+      - clearml_mongo_config:/data/configdb
+    networks:
+      - clearml-network
+
+  elasticsearch:
+    container_name: clearml-elastic
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    restart: unless-stopped
+    environment:
+      - bootstrap.memory_lock=true
+      - cluster.name=clearml
+      - cluster.routing.allocation.node_initial_primaries_recoveries=500
+      - cluster.routing.allocation.disk.watermark.low=500mb
+      - cluster.routing.allocation.disk.watermark.high=500mb
+      - cluster.routing.allocation.disk.watermark.flood_stage=500mb
+      - discovery.type=single-node
+      - http.compression_level=7
+      - node.name=clearml
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - clearml_elastic_data:/usr/share/elasticsearch/data
+    networks:
+      - clearml-network
+
+  redis:
+    container_name: clearml-redis
+    image: docker.io/library/redis:7.2
+    restart: unless-stopped
+    volumes:
+      - clearml_redis_data:/data
+    networks:
+      - clearml-network
+
+  apiserver:
+    container_name: clearml-apiserver
+    image: docker.io/clearml/server:latest
+    platform: linux/amd64
+    restart: unless-stopped
+    command:
+      - apiserver
+    depends_on:
+      - redis
+      - mongo
+      - elasticsearch
+    environment:
+      CLEARML_ELASTIC_SERVICE_HOST: elasticsearch
+      CLEARML_ELASTIC_SERVICE_PORT: 9200
+      CLEARML_MONGODB_SERVICE_HOST: mongo
+      CLEARML_MONGODB_SERVICE_PORT: 27017
+      CLEARML_REDIS_SERVICE_HOST: redis
+      CLEARML_REDIS_SERVICE_PORT: 6379
+      CLEARML_SERVER_DEPLOYMENT_TYPE: linux
+      CLEARML__apiserver__pre_populate__enabled: "true"
+      CLEARML__apiserver__pre_populate__zip_files: "/opt/clearml/db-pre-populate"
+      CLEARML__apiserver__pre_populate__artifacts_path: "/mnt/fileserver"
+      CLEARML__services__async_urls_delete__enabled: "true"
+    volumes:
+      - clearml_logs:/var/log/clearml
+      - clearml_config:/opt/clearml/config
+      - clearml_data:/mnt/fileserver
+    ports:
+      - "8008:8008"
+    networks:
+      - clearml-network
+
+  fileserver:
+    container_name: clearml-fileserver
+    image: docker.io/clearml/server:latest
+    platform: linux/amd64
+    restart: unless-stopped
+    command:
+      - fileserver
+    depends_on:
+      - redis
+      - mongo
+      - elasticsearch
+    environment:
+      CLEARML__fileserver__delete__allow_batch: "true"
+    volumes:
+      - clearml_logs:/var/log/clearml
+      - clearml_config:/opt/clearml/config
+      - clearml_data:/mnt/fileserver
+    ports:
+      - "8081:8081"
+    networks:
+      - clearml-network
+
+  webserver:
+    container_name: clearml-webserver
+    image: docker.io/clearml/server:latest
+    platform: linux/amd64
+    restart: unless-stopped
+    command:
+      - webserver
+    depends_on:
+      - apiserver
+    ports:
+      - "8080:80"
+    networks:
+      - clearml-network
+
+volumes:
+  clearml_mongo_data:
+  clearml_mongo_config:
+  clearml_elastic_data:
+  clearml_redis_data:
+  clearml_logs:
+  clearml_config:
+  clearml_data:
+
+networks:
+  clearml-network:
+    driver: bridge

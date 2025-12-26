@@ -119,6 +119,47 @@ mlflow-compare:
 
 
 # =============================================================================
+# CLEARML EXPERIMENT TRACKING
+# =============================================================================
+# These commands help you work with ClearML for MLOps
+
+# Start ClearML Server (Podman)
+clearml-up:
+    echo "Starting ClearML Server (http://localhost:8080)"
+    podman compose -f clearml/docker-compose.yml up -d
+
+# Stop ClearML Server
+clearml-down:
+    echo "Stopping ClearML Server"
+    podman compose -f clearml/docker-compose.yml down
+
+# View ClearML Server logs
+clearml-logs:
+    echo "ClearML Server logs"
+    podman compose -f clearml/docker-compose.yml logs -f
+
+# Check ClearML Server status
+clearml-status:
+    echo "ClearML Server status"
+    podman compose -f clearml/docker-compose.yml ps
+
+# Run ClearML Pipeline
+clearml-pipeline:
+    echo "Running ClearML ML Pipeline"
+    uv run python scripts/clearml_pipeline.py --local
+
+# Train model with ClearML tracking
+clearml-train-rf:
+    echo "Training Random Forest with ClearML tracking"
+    uv run python scripts/train_model.py model=rf
+
+# Train model with ClearML tracking
+clearml-train-lr:
+    echo "Training Logistic Regression with ClearML tracking"
+    uv run python scripts/train_model.py model=lr
+
+
+# =============================================================================
 # 🐳 DOCKER
 # =============================================================================
 # These commands help you work with Docker containers
