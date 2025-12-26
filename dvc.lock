@@ -1,0 +1,172 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: uv run python scripts/download_data.py --output data/raw/heart.csv
+    deps:
+    - path: scripts/download_data.py
+      hash: md5
+      md5: a86ba0abb41b5a119cfabdb5129c4e8f
+      size: 3133
+    outs:
+    - path: data/raw/heart.csv
+      hash: md5
+      md5: 8bfaaa3b504eab2313e85b5dd8160f8a
+      size: 18535
+  preprocess:
+    cmd: uv run python scripts/preprocess_data.py --input data/raw/heart.csv
+      --output data/processed --test-size 0.2 --random-state 42
+    deps:
+    - path: data/raw/heart.csv
+      hash: md5
+      md5: 8bfaaa3b504eab2313e85b5dd8160f8a
+      size: 18535
+    - path: scripts/preprocess_data.py
+      hash: md5
+      md5: ed08a4a569b2eec5874963a71c105f09
+      size: 4930
+    params:
+      params.yaml:
+        preprocess.random_state: 42
+        preprocess.test_size: 0.2
+    outs:
+    - path: data/processed/preprocessing_stats.json
+      hash: md5
+      md5: 23b7fd9c86de8d47df1a358fa5d38c17
+      size: 542
+    - path: data/processed/test.csv
+      hash: md5
+      md5: e82c8399d9cd2683a8b3232e91243057
+      size: 15698
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 6504e46a5f9e19e6665e23b7d01d169a
+      size: 61987
+  train:
+    cmd: uv run python scripts/train_model.py --train data/processed/train.csv
+      --test data/processed/test.csv --model models/model.pkl --metrics
+      metrics.json --params params.yaml
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: e82c8399d9cd2683a8b3232e91243057
+      size: 15698
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 6504e46a5f9e19e6665e23b7d01d169a
+      size: 61987
+    - path: params.yaml
+      hash: md5
+      md5: 08be13aa8cd9626d78f368c34440d086
+      size: 2733
+    - path: scripts/train_model.py
+      hash: md5
+      md5: 5e77f7b03894429be0cb64a84ecb571a
+      size: 10051
+    params:
+      params.yaml:
+        train:
+          model_type: logistic_regression
+          random_state: 42
+          model_params:
+            random_forest:
+              n_estimators: 100
+              max_depth: 10
+              min_samples_split: 5
+              min_samples_leaf: 2
+              max_features: sqrt
+            random_forest_deep:
+              n_estimators: 200
+              max_depth: 20
+              min_samples_split: 2
+              min_samples_leaf: 1
+              max_features: sqrt
+            random_forest_shallow:
+              n_estimators: 50
+              max_depth: 5
+              min_samples_split: 10
+              min_samples_leaf: 4
+              max_features: sqrt
+            logistic_regression:
+              max_iter: 1000
+              C: 1.0
+              penalty: l2
+              solver: lbfgs
+            logistic_regression_l1:
+              max_iter: 1000
+              C: 0.5
+              penalty: l1
+              solver: liblinear
+            logistic_regression_strong:
+              max_iter: 1000
+              C: 10.0
+              penalty: l2
+              solver: lbfgs
+            svm_rbf:
+              C: 1.0
+              kernel: rbf
+              gamma: scale
+            svm_linear:
+              C: 1.0
+              kernel: linear
+            svm_poly:
+              C: 1.0
+              kernel: poly
+              degree: 3
+              gamma: scale
+            xgboost:
+              n_estimators: 100
+              max_depth: 6
+              learning_rate: 0.1
+              subsample: 0.8
+              colsample_bytree: 0.8
+            xgboost_conservative:
+              n_estimators: 50
+              max_depth: 3
+              learning_rate: 0.05
+              subsample: 0.7
+              colsample_bytree: 0.7
+            xgboost_aggressive:
+              n_estimators: 200
+              max_depth: 10
+              learning_rate: 0.2
+              subsample: 0.9
+              colsample_bytree: 0.9
+            knn:
+              n_neighbors: 5
+              weights: uniform
+              metric: minkowski
+            knn_weighted:
+              n_neighbors: 7
+              weights: distance
+              metric: manhattan
+            knn_large:
+              n_neighbors: 11
+              weights: distance
+              metric: euclidean
+            decision_tree:
+              max_depth: 10
+              min_samples_split: 5
+              min_samples_leaf: 2
+              criterion: gini
+            decision_tree_entropy:
+              max_depth: 15
+              min_samples_split: 2
+              min_samples_leaf: 1
+              criterion: entropy
+            naive_bayes:
+              var_smoothing: 1e-09
+            adaboost:
+              n_estimators: 50
+              learning_rate: 1.0
+            adaboost_conservative:
+              n_estimators: 100
+              learning_rate: 0.5
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 076efa7f2cef3ceac6e7d65fb80ff6f8
+      size: 446
+    - path: models/model.pkl
+      hash: md5
+      md5: 59e78cac50744394c6b094859e9959ec
+      size: 1379

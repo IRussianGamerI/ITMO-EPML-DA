@@ -724,7 +724,7 @@ $ git branch -a
 
 ```bash
 # 1. Клонирование репозитория
-git clone https://github.com/IRussianGamerI/EPML_DA.git
+git clone https://github.com/IRussianGamerI/ITMO-EPML-DA.git
 cd EPML_DA
 
 # 2. Установка uv (если не установлен)

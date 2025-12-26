@@ -1,0 +1,48 @@
+# DVC Pipeline для Heart Disease Classification
+
+stages:
+  download:
+    cmd: uv run python scripts/download_data.py --output data/raw/heart.csv
+    deps:
+      - scripts/download_data.py
+    outs:
+      - data/raw/heart.csv
+
+  preprocess:
+    cmd: >-
+      uv run python scripts/preprocess_data.py
+      --input data/raw/heart.csv
+      --output data/processed
+      --test-size ${preprocess.test_size}
+      --random-state ${preprocess.random_state}
+    deps:
+      - scripts/preprocess_data.py
+      - data/raw/heart.csv
+    params:
+      - preprocess.test_size
+      - preprocess.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/preprocessing_stats.json
+
+  train:
+    cmd: >-
+      uv run python scripts/train_model.py
+      --train data/processed/train.csv
+      --test data/processed/test.csv
+      --model models/model.pkl
+      --metrics metrics.json
+      --params params.yaml
+    deps:
+      - scripts/train_model.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - params.yaml
+    params:
+      - train
+    outs:
+      - models/model.pkl
+    metrics:
+      - metrics.json:
+          cache: false

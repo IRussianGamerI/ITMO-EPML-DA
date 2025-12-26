@@ -1,0 +1,44 @@
+# MLflow Configuration
+# Конфигурация для трекинга ML экспериментов
+
+tracking:
+  # Используем SQLite базу данных для метаданных (стандарт MLflow 2.x+)
+  uri: "sqlite:///mlflow.db"
+
+  # Имя эксперимента по умолчанию
+  default_experiment: "Heart Disease Classification"
+
+  # Настройки артефактов (в MLflow 2.x+ лучше разделять БД и артефакты)
+  artifact_location: "./mlartifacts"
+
+experiments:
+  # Основной эксперимент для классификации Heart Disease
+  heart_disease:
+    name: "Heart Disease Classification"
+    description: "Сравнение различных алгоритмов ML для классификации болезней сердца"
+    tags:
+      project: "EPML_DA"
+      task: "binary_classification"
+      dataset: "heart_disease_uci"
+
+# Настройки логирования
+logging:
+  # Автоматическое логирование для scikit-learn
+  autolog_sklearn: true
+
+  # Логировать системную информацию
+  log_system_metrics: true
+
+  # Логировать код
+  log_models: true
+
+  # Логировать параметры окружения
+  log_environment: true
+
+# Параметры UI
+ui:
+  # Порт для веб-интерфейса
+  port: 5000
+
+  # Хост
+  host: "127.0.0.1"

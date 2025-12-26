@@ -1,0 +1,42 @@
+# ClearML SDK Configuration Template
+# Скопируйте этот файл как clearml.conf и заполните credentials после запуска сервера
+#
+# Для получения credentials:
+# 1. Запустите сервер: just clearml-up
+# 2. Откройте http://localhost:8080
+# 3. Перейдите в Settings -> Workspace -> Create new credentials
+# 4. Скопируйте access_key и secret_key в этот файл
+
+api {
+    # ClearML Server URLs (локальный Podman)
+    web_server: http://localhost:8080
+    api_server: http://localhost:8008
+    files_server: http://localhost:8081
+
+    # Credentials (получите в Web UI -> Settings -> Workspace)
+    credentials {
+        "access_key" = "YOUR_ACCESS_KEY"
+        "secret_key" = "YOUR_SECRET_KEY"
+    }
+}
+
+# SDK Configuration
+sdk {
+    # Логирование
+    development {
+        # Отключить task reuse для development
+        task_reuse_time_window_in_hours: 0
+    }
+
+    # Метрики
+    metrics {
+        file_history_size: 100
+    }
+
+    # Хранилище моделей
+    storage {
+        cache {
+            default_base_dir: "~/.clearml/cache"
+        }
+    }
+}

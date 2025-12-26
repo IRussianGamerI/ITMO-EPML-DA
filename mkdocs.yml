@@ -1,0 +1,97 @@
+site_name: EPML_DA Documentation
+site_description: Engineering Practices in Machine Learning and Data Analysis
+site_author: Lev Barabanshchikov
+site_url: https://irussiangameri.github.io/ITMO-EPML-DA/
+
+repo_name: IRussianGamerI/ITMO-EPML-DA
+repo_url: https://github.com/IRussianGamerI/ITMO-EPML-DA
+
+theme:
+  name: material
+  language: ru
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+    - content.code.annotate
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang: ru
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+            show_root_heading: true
+            show_category_heading: true
+            docstring_style: google
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.details
+  - admonition
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Quick Start: getting-started/quickstart.md
+      - Configuration: getting-started/configuration.md
+  - User Guide:
+      - DVC Pipeline: user-guide/dvc-pipeline.md
+      - MLflow Tracking: user-guide/mlflow-tracking.md
+      - ClearML Integration: user-guide/clearml-integration.md
+      - Airflow Orchestration: user-guide/airflow-orchestration.md
+  - API Reference: api/reference.md
+  - Experiments:
+      - experiments/index.md
+      - HW2 - DVC: experiments/hw2-report.md
+      - HW3 - MLflow: experiments/hw3-report.md
+      - HW4 - Airflow: experiments/hw4-report.md
+      - HW5 - ClearML: experiments/hw5-report.md
+  - Development:
+      - Contributing: development/contributing.md
+      - Code Quality: development/code-quality.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/IRussianGamerI/ITMO-EPML-DA
